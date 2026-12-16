@@ -5,79 +5,71 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Информатика & МИС</title>
 <style>
-:root{color-scheme:light;--bg:#f1f5f9;--gl:#ffffff;--gc:#f8fafc;--bd:#cbd5e1;--tx:#0f172a;--mt:#475569;--ac:#2563eb;--as:#dbeafe;--okb:#dcfce7;--okd:#16a34a;--okt:#14532d;--erb:#fee2e2;--erd:#dc2626;--ert:#7f1d1d;--cv:#0f172a}
-.dark{color-scheme:dark;--bg:#0b0f19;--gl:#131a29;--gc:#1b2438;--bd:#2d3a54;--tx:#f8fafc;--mt:#94a3b8;--ac:#6366f1;--as:#1e293b;--okb:#064e3b;--okd:#10b981;--okt:#a7f3d0;--erb:#7f1d1d;--erd:#ef4444;--ert:#fecaca;--cv:#06080f}
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-body{min-height:100vh;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;align-items:center;padding:0 12px 40px;transition:background .25s,color .25s}
+:root{color-scheme:light;--bg:#eef2f7;--g:radial-gradient(circle at 12% 15%,rgba(99,102,241,.16),transparent 42%),radial-gradient(circle at 88% 20%,rgba(14,165,233,.14),transparent 42%);--gl:rgba(255,255,255,.82);--gc:#ffffff;--gb:rgba(15,23,42,.08);--gs:0 20px 45px -12px rgba(15,23,42,.1);--tx:#0f172a;--mt:#64748b;--ac:#2563eb;--as:rgba(37,99,235,.1);--bd:rgba(148,163,184,.28);--okb:#ecfdf5;--okd:#10b981;--okt:#065f46;--erb:#fef2f2;--erd:#ef4444;--ert:#991b1b;--sp:cubic-bezier(.22,1,.36,1)}
+[data-theme=dark]{color-scheme:dark;--bg:#090b10;--g:radial-gradient(circle at 15% 10%,rgba(99,102,241,.14),transparent 45%),radial-gradient(circle at 85% 90%,rgba(14,165,233,.1),transparent 45%);--gl:#11151f;--gc:#181e2c;--gb:rgba(255,255,255,.09);--gs:0 24px 50px -12px rgba(0,0,0,.75);--tx:#f1f5f9;--mt:#94a3b8;--ac:#6366f1;--as:rgba(99,102,241,.18);--bd:rgba(255,255,255,.11);--okb:rgba(16,185,129,.16);--okd:#34d399;--okt:#a7f3d0;--erb:rgba(239,68,68,.16);--erd:#f87171;--ert:#fecaca}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;background:var(--bg) var(--g);color:var(--tx);display:flex;flex-direction:column;align-items:center;padding:0 12px 40px;transition:background-color .35s,color .25s}
+@keyframes pop{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
 .top{width:100%;max-width:860px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 0}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
-.pill-logo{background:var(--ac);color:#fff;font-size:11px;font-weight:800;padding:4px 9px;border-radius:8px}
-.clk{display:flex;align-items:center;gap:8px;background:var(--gl);border:1px solid var(--bd);padding:6px 12px;border-radius:11px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.pill-logo{background:var(--ac);color:#fff;font-size:11px;font-weight:800;padding:4px 9px;border-radius:9px}
+.clk{display:flex;align-items:center;gap:8px;background:var(--gl);border:1px solid var(--gb);padding:6px 12px;border-radius:12px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 .bar-btns{display:flex;gap:6px;flex-wrap:wrap}
-.pbtn{background:var(--gl);border:1px solid var(--bd);color:var(--tx);padding:7px 12px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer}
-.pbtn:hover{border-color:var(--ac)}.pbtn.active{background:var(--ac);color:#fff;border-color:var(--ac)}
-.panel{width:100%;max-width:860px;background:var(--gl);border:1px solid var(--bd);border-radius:20px;padding:22px;box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.pbtn{background:var(--gc);border:1px solid var(--bd);color:var(--tx);padding:7px 12px;border-radius:11px;font-size:13px;font-weight:600;cursor:pointer;transition:transform .18s var(--sp),background .2s,border-color .2s}
+.pbtn:hover{transform:translateY(-1px);border-color:var(--ac)}.pbtn:active{transform:scale(.96)}.pbtn.active{background:var(--ac);color:#fff;border-color:transparent}
+.panel{width:100%;max-width:860px;background:var(--gl);border:1px solid var(--gb);border-radius:24px;box-shadow:var(--gs);padding:24px}
+.anim{animation:pop .3s var(--sp) forwards}
 .phead{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--mt);margin-bottom:7px}
-.ptrack{height:8px;background:var(--as);border-radius:99px;overflow:hidden;margin-bottom:16px}
-.pfill{height:100%;background:var(--ac);width:0;transition:width .25s}
+.ptrack{height:8px;background:var(--bd);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.pfill{height:100%;background:var(--ac);width:0;border-radius:99px;transition:width .35s var(--sp)}
 .chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
 .chip{background:var(--as);color:var(--ac);font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px}
 .qt{font-size:18px;font-weight:700;line-height:1.45;margin-bottom:16px}
 .opts{display:flex;flex-direction:column;gap:9px;margin-bottom:20px}
-.opt{display:flex;align-items:flex-start;gap:11px;text-align:left;padding:13px 15px;border-radius:12px;border:1.5px solid var(--bd);background:var(--gc);color:var(--tx);font-size:15px;line-height:1.45;cursor:pointer}
-.opt:hover{border-color:var(--ac)}
+.opt{display:flex;align-items:flex-start;gap:11px;text-align:left;padding:13px 15px;border-radius:14px;border:1.5px solid var(--bd);background:var(--gc);color:var(--tx);font-size:15px;line-height:1.45;cursor:pointer;transition:transform .18s var(--sp),border-color .2s}
+.opt:hover{transform:translateY(-1px);border-color:var(--ac)}
 .opt.ok{background:var(--okb);border-color:var(--okd);color:var(--okt);font-weight:600}
 .opt.err{background:var(--erb);border-color:var(--erd);color:var(--ert);font-weight:600}
 .dot{width:20px;height:20px;border:2px solid var(--mt);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
-.dot.r{border-radius:50%}.dot.c{border-radius:5px}
+.dot.r{border-radius:50%}.dot.c{border-radius:6px}
 .opt.ok .dot{background:var(--okd);border-color:var(--okd);color:#fff}
 .opt.err .dot{background:var(--erd);border-color:var(--erd);color:#fff}
 .row{display:flex;gap:9px;flex-wrap:wrap}
-.btn{flex:1;min-width:105px;padding:12px 16px;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;color:#fff;background:var(--ac)}
-.btn:disabled{opacity:.4;cursor:not-allowed}.bsoft{background:var(--gc);color:var(--tx);border:1px solid var(--bd)}.bok{background:#10b981}
+.btn{flex:1;min-width:105px;padding:12px 16px;border:none;border-radius:13px;font-size:14px;font-weight:700;cursor:pointer;color:#fff;background:var(--ac);transition:transform .18s var(--sp)}
+.btn:hover:not(:disabled){transform:translateY(-1px)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.bsoft{background:var(--gc);color:var(--tx);border:1px solid var(--bd)}.bok{background:#10b981}
 .jmp{margin-top:16px;padding-top:14px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mt);flex-wrap:wrap}
-select,input,textarea{padding:9px 12px;border-radius:10px;border:1px solid var(--bd);font-size:14px;background:var(--gc);color:var(--tx);width:100%;outline:none}
-select{max-width:320px}option{background:var(--gl);color:var(--tx)}
-.sbox{text-align:center;padding:20px;border-radius:16px;background:var(--gc);border:1px solid var(--bd);margin-bottom:16px}
+select,input[type=text],textarea{padding:9px 12px;border-radius:11px;border:1px solid var(--bd);font-size:14px;background:var(--gc);color:var(--tx);width:100%;outline:none}
+select:focus,input[type=text]:focus,textarea:focus{border-color:var(--ac)}
+select{max-width:320px}option{background:var(--gc);color:var(--tx)}
+.sbox{text-align:center;padding:20px;border-radius:18px;background:var(--gc);border:1px solid var(--bd);margin-bottom:16px}
 .snum{font-size:36px;font-weight:800;color:var(--ac)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:11px;margin-bottom:20px}
-.cube{background:var(--gc);border:1.5px solid var(--bd);border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:7px}
+.cube{background:var(--gc);border:1.5px solid var(--bd);border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:7px}
 .cube.correct{border-color:var(--okd);background:var(--okb)}.cube.wrong{border-color:var(--erd);background:var(--erb)}
-.cq{font-size:13px;font-weight:700;line-height:1.35}.cl{font-size:12px;line-height:1.35;padding:5px 8px;border-radius:8px;background:rgba(128,128,128,.12)}
-.erow{display:flex;align-items:center;gap:8px;margin-bottom:8px}.erow input.chk{width:19px;height:19px;accent-color:#10b981;flex-shrink:0}
-.gwrap{display:flex;flex-direction:column;align-items:center;gap:12px}
-canvas{background:var(--cv);border-radius:14px;border:1.5px solid var(--bd);max-width:100%;touch-action:none}
-.dpad{display:grid;grid-template-columns:repeat(3,54px);gap:7px;margin-top:4px}
-.dpad button{height:48px;border-radius:12px;border:1px solid var(--bd);background:var(--gc);color:var(--tx);font-size:18px;font-weight:700;cursor:pointer}
-.dpad button:active{background:var(--ac);color:#fff}
-.b2048{display:grid;grid-template-columns:repeat(4,72px);gap:8px;background:var(--gc);padding:10px;border-radius:14px;border:1.5px solid var(--bd)}
-.c2048{height:72px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;background:var(--as);color:var(--tx)}
-.bmine{display:grid;grid-template-columns:repeat(9,34px);gap:4px;background:var(--gc);padding:10px;border-radius:14px;border:1.5px solid var(--bd)}
-.cmine{height:34px;border-radius:7px;border:1px solid var(--bd);background:var(--gl);color:var(--tx);font-weight:800;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.cmine.open{background:var(--as);border-color:transparent;cursor:default}.cmine.boom{background:#ef4444;color:#fff}
+.cq{font-size:13px;font-weight:700;line-height:1.35}.cl{font-size:12px;line-height:1.35;padding:5px 8px;border-radius:9px;background:rgba(128,128,128,.1)}
+.erow{display:flex;align-items:center;gap:8px;margin-bottom:8px}.erow input[type=checkbox]{width:19px;height:19px;accent-color:#10b981;flex-shrink:0}
 .hidden{display:none!important}
-@media(max-width:540px){.panel{padding:15px}.qt{font-size:16px}.grid{grid-template-columns:1fr}.b2048{grid-template-columns:repeat(4,60px)}.c2048{height:60px;font-size:18px}.bmine{grid-template-columns:repeat(9,29px)}.cmine{height:29px;font-size:12px}}
+@media(max-width:540px){.panel{padding:16px;border-radius:20px}.qt{font-size:16px}.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="pill-logo">HUB</span><span>Информатика & Игры</span></div>
+  <div class="brand"><span class="pill-logo">МИС</span><span>Информатика & МИС</span></div>
   <div class="clk"><span>🕒 <span id="t-now">--:--:--</span></span><span style="opacity:.3">|</span><span style="color:var(--ac)">⏱ <span id="t-run">00:00</span></span></div>
   <div class="bar-btns">
-    <button class="pbtn active" id="m-quiz">📝 Тест</button>
-    <button class="pbtn" id="m-game">🎮 Игры (6)</button>
     <button class="pbtn" id="m-thm">🌙 Тёмная</button>
   </div>
 </header>
 <main class="panel">
-  <div id="v-quiz">
+  <div id="v-quiz" class="anim">
     <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px">
       <button class="pbtn active" id="b-seq">🔢 По порядку</button>
       <button class="pbtn" id="b-rnd">🔀 Вразброс</button>
       <button class="pbtn" id="b-ed">✏️ Редактор</button>
     </div>
     <div id="s-q">
-      <div class="phead"><span id="l-num">Вопрос 1 из 189</span><span id="l-ans">Верно: 0 | Отвечено: 0</span></div>
+      <div class="phead"><span id="l-num">Вопрос 1 из 188</span><span id="l-ans">Верно: 0 | Отвечено: 0</span></div>
       <div class="ptrack"><div class="pfill" id="b-fill"></div></div>
       <div class="chips"><span class="chip" id="l-mod">По порядку</span><span class="chip hidden" id="l-mul">Несколько ответов</span></div>
       <div id="qbox"><div class="qt" id="qt"></div><div class="opts" id="qo"></div></div>
@@ -103,7 +95,7 @@ canvas{background:var(--cv);border-radius:14px;border:1.5px solid var(--bd);max-
       </div>
     </div>
     <div id="s-r" class="hidden">
-      <div class="sbox"><div class="snum" id="rsc">0 / 189</div><div style="color:var(--mt);margin-top:4px;font-weight:600" id="rms"></div></div>
+      <div class="sbox"><div class="snum" id="rsc">0 / 188</div><div style="color:var(--mt);margin-top:4px;font-weight:600" id="rms"></div></div>
       <div style="display:flex;gap:7px;margin-bottom:14px" id="rtabs">
         <button class="pbtn active" data-f="all">Все</button>
         <button class="pbtn" data-f="wrong">Ошибки</button>
@@ -113,31 +105,9 @@ canvas{background:var(--cv);border-radius:14px;border:1.5px solid var(--bd);max-
       <button class="btn" id="brst">Пройти заново</button>
     </div>
   </div>
-  <div id="v-game" class="hidden">
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;justify-content:center" id="gtabs">
-      <button class="pbtn active" data-g="ark">🧱 Арканоид</button>
-      <button class="pbtn" data-g="snk">🐍 Змейка</button>
-      <button class="pbtn" data-g="tet">🧩 Тетрис</button>
-      <button class="pbtn" data-g="2048">🔢 2048</button>
-      <button class="pbtn" data-g="mine">💣 Сапёр</button>
-      <button class="pbtn" data-g="pong">🏓 Понг</button>
-      <button class="pbtn" id="gr">🔄 Заново</button>
-    </div>
-    <div class="gwrap">
-      <div style="font-weight:700;font-size:15px" id="gst">Счёт: 0 | Рекорд: 0</div>
-      <canvas id="cv" width="440" height="340"></canvas>
-      <div id="b2048" class="b2048 hidden"></div>
-      <div id="bmine" class="bmine hidden"></div>
-      <div style="font-size:13px;color:var(--mt);text-align:center" id="ghn">Мышка, палец или стрелки ← →</div>
-      <div class="dpad hidden" id="pad">
-        <div></div><button data-d="U">▲</button><div></div>
-        <button data-d="L">◀</button><button data-d="D">▼</button><button data-d="R">▶</button>
-      </div>
-    </div>
-  </div>
 </main>
 <script>
-var RAW = new Array();
+const RAW = new Array();
 RAW.push(
 "1. Информационная технология базируется на следующих основных принципах:|0|интерактивный режим работы с компьютером; интегрированность с другими программами; гибкость процесса изменения данных и постановок задач|постановка информационной задачи; разбор информационных технологий для решения; определение принципиальных подходов к использованию информационных технологий|определение принципиальных подходов к использованию информационных технологий; конкретизация условий и порядка использования программных продуктов|интерактивный режим работы с компьютером; определение принципиальных подходов к использованию информационных технологий; разбор информационных технологий для решения",
 "2. Информация – это|0|знание, сообщение, сведения, данные о том или ином предмете, процессе или явлении|факты или идеи, выраженные средствами формальной знаковой системы, обеспечивающей возможность их хранения, передачи и обработки|материальные объекты произвольной формы, выступающие в качестве средства предоставления информации|мера установления неопределенности в отношении исхода интересующего нас события",
@@ -158,9 +128,7 @@ RAW.push(
 "17. Реакция зрачка на свет относится к следующему виду медицинской информации:|3|визуальная статическая|звуковая|алфавитно-цифровая|визуальная динамическая",
 "18. Процессор обрабатывает информацию:|3|в десятичной системе счисления|на языке программирования высокого уровня|на алгоритмическом языке|на машинном языке (в двоичном коде)",
 "19. Основная цель информационных систем медицинского назначения состоит|3|в возможности оперативного информирования компонентов и участников медучреждения|в сборе, обработке и анализе информации о состоянии объекта управления|в снижении численности управленческого аппарата, повышении эффективности и оперативности управления|в информационной поддержке разнообразных задач оказания медицинской помощи населению, управления медицинскими учреждениями и информационном обеспечении самой системы здравоохранения",
-"20. Информационный процесс (ИП) -|1|ведение формализованных учетных документов пребывания больного в лечебном учреждении и оформление всех учетных документов движения больного согласно существующим нормативам|совокупность действий, в результате которого осуществляется восприятие, накопление, хранение, поиск, обработка и распространение информации|средства и методы, используемые при внедрении информационных технологий|а) и в) вместе"
-);
-RAW.push(
+"20. Информационный процесс (ИП) -|1|ведение формализованных учетных документов пребывания больного в лечебном учреждении и оформление всех учетных документов движения больного согласно существующим нормативам|совокупность действий, в результате которого осуществляется восприятие, накопление, хранение, поиск, обработка и распространение информации|средства и методы, используемые при внедрении информационных технологий|а) и в) вместе",
 "21. К функциональным информационным технологиям относятся:|2|средства и методы, используемые при внедрении информационных технологий|функции, связанные с конкретными информационными системами|технологии, связанные с конкретными информационными процессами|технологии, имеющие полезные функции",
 "22. Для обработки в оперативной памяти компьютера числа преобразуются в…|3|символы латинского алфавита|графические образы|числовые коды в восьмеричной форме|числовые коды в двоичной форме",
 "23. К внутренней памяти относится|1|накопитель на гибких магнитных дисках|видеопамять|накопитель на компакт-дисках|винчестер",
@@ -175,7 +143,9 @@ RAW.push(
 "32. Укажите, какие устройства из предложенного списка являются устройствами вывода данных: a - привод CD-ROM, б - жесткий диск, в – монитор, г – сканер, д - лазерный принтер|3|б, в, г|а, в, д|г, д|в, д",
 "33. Устройством ввода является…|1|винчестер|мышь|принтер|монитор",
 "34. Внешняя память компьютера предназначена…|2|для долговременного хранения только программ, но не данных|для долговременного хранения только данных, но не программ|для долговременного хранения программ и данных|для кратковременного хранения обрабатываемой в данный момент информации",
-"35. Процессор выполняет|3|постоянное хранение данных и программ после их обработки|систематизацию данных|генерацию импульсов|обработку всех видов информации",
+"35. Процессор выполняет|3|постоянное хранение данных и программ после их обработки|систематизацию данных|генерацию импульсов|обработку всех видов информации"
+);
+RAW.push(
 "36. Память, обеспечивающая самую быструю передачу информации центральному процессору|0|кэш-память|память с произвольным доступом|память на больших интегральных схемах|синтезатора речи",
 "37. На материнской плате размещается…|2|блок питания|системный блок|процессор|жесткий диск (винчестер)",
 "38. При отключении компьютера данные не сохраняются…|1|в постоянной памяти (ПЗУ)|в оперативной памяти (ОЗУ)|на дискете|на жестком диске (винчестере)",
@@ -201,9 +171,7 @@ RAW.push(
 "57. Компьютерные вирусы:|1|возникают в связи сбоев в аппаратной части компьютера|создаются людьми специально для нанесения ущерба ПК|являются следствием ошибок в операционной системе|трансляторы",
 "58. К какому программному обеспечению относятся: операционные системы, драйверы и утилиты?|2|служебному|прикладному|системному|базовому",
 "59. К основным функциям операционных систем относится:|3|управление процессами (выполняемыми программами) и управление памятью|управление файлами и внешними устройствами|обеспечение интерфейса пользователя и интерфейса для программирования|все ответы верны",
-"60. Верхний уровень иерархии файлов и папок в Windows|3|Мой компьютер|Сетевое окружение|Панель управления|Рабочий стол"
-);
-RAW.push(
+"60. Верхний уровень иерархии файлов и папок в Windows|3|Мой компьютер|Сетевое окружение|Панель управления|Рабочий стол",
 "61. Система распознает формат файла по его…|3|имени|расположению на диске|размеру|расширению",
 "62. Методы и средства взаимодействия человека с аппаратными и программными средствами называются _________ интерфейсом.|3|программным|аппаратно-программным|аппаратным|пользовательским",
 "63. Рабочая область экрана, на которой отображаются окна, называются…|1|панелью задач|рабочим столом|окном приложения|панелью управления",
@@ -223,7 +191,9 @@ RAW.push(
 "77. Компьютер, выделенный для совместного использования участниками сети, поставляющий ресурсы и услуги:|3|управляющий компьютер|мой компьютер|локальный компьютер|сервер",
 "78. Программное обеспечение по назначению разделяют на:|1|базовое, обновленное, расширенное|системное, прикладное и инструментальное|несвободное (закрытое), открытое и свободное|современное, устаревшее, перспективное",
 "79. Программное обеспечение по способу распространения и использования разделяют на:|2|базовое, обновленное, расширенное|системное, прикладное и инструментальное|несвободное (закрытое), открытое и свободное|современное, устаревшее, перспективное",
-"80. Системное программное обеспечение|1|выполняет задачи, необходимые пользователю|обеспечивает работу компьютера и других программ|служит для создания программ|все ответы верны",
+"80. Системное программное обеспечение|1|выполняет задачи, необходимые пользователю|обеспечивает работу компьютера и других программ|служит для создания программ|все ответы верны"
+);
+RAW.push(
 "81. Инструментальное программное обеспечение|2|выполняет задачи, необходимые пользователю|обеспечивает работу компьютера и других программ|служит для создания программного обеспечения|все ответы верны",
 "82. Операционная система это -|2|совокупность основных устройств компьютера|система программирования на языке низкого уровня|программная среда, определяющая интерфейс пользователя|совокупность программ, используемых для операций с документами",
 "83. Офисные программы (Microsoft Word, Excel, PowerPoint) это|1|системное программное обеспечение|прикладное программное обеспечение|инструментальное программное обеспечение|все ответы верны",
@@ -246,9 +216,7 @@ RAW.push(
 "100. Задан адрес электронной почты в сети Интернет: user_name@mtu-net.ru. Каково имя владельца этого электронного адреса?|1|mtu-net.ru|user_name|user_name@|ru",
 "101. Что является именем сервера, где размещен почтовый ящик в адресе Sv-Ks@mail.ru?|3|@|ru|Sv-Ks|mail.ru",
 "102. Для создания личного почтового ящика необходимо|3|вести свою фотографию|записать адрес проживания|не принимать условия соглашения|пройти процедуру регистрации",
-"103. Почтовый ящик электронной почты - это:|3|часть оперативной памяти на почтовом сервере|часть оперативной памяти на рабочей станции|часть внешней памяти на рабочей станции|часть внешней памяти на почтовом сервере"
-);
-RAW.push(
+"103. Почтовый ящик электронной почты - это:|3|часть оперативной памяти на почтовом сервере|часть оперативной памяти на рабочей станции|часть внешней памяти на рабочей станции|часть внешней памяти на почтовом сервере",
 "104. Какая роль значка @ в адресе электронной почты?|1|указывает на то, что это адрес электронной почты|разделяет имя пользователя и имя сервера|для красоты|объединяет разные имена в одно целое",
 "105. С помощью какой программы можно получать электронную почту?|2|Windows|Блокнот|Outlook Express|WinZip",
 "106. Чтобы войти в ящик электронной почты сети Internet, нужно знать…|2|пароль и имя почтового сервера|домен и имя пользователя|логин и пароль пользователя|логин и тип почтового сервера",
@@ -291,9 +259,7 @@ RAW.push(
 "143. Копирование текстового фрагмента в текстовом редакторе предусматривает в первую очередь:|1|указание позиции, начиная с которой должен копироваться объект|выделение копируемого фрагмента|выбор соответствующего пункта меню|открытие нового текстового окна",
 "144. Как в текстовом редакторе напечатать символ, которого нет на клавиатуре?|0|Воспользоваться вставкой символа|Использовать для этого рисование|Вставить из специального файла|Воспользоваться мышью",
 "145. Как изменить расстояние в тексте между строками внутри абзаца?|2|Выделить требуемый абзац, выбрать Главная – Формат – Шрифт – Дополнительно – Интервал - Разреженный|Поставить курсор в любое место абзаца, Выбрать Главная – Формат – Шрифт – Дополнительно – Интервал - Разреженный|Поставить курсор в любое место абзаца, выбрать Главная – Абзац – Вкладка «Отступы и интервалы» – Интервал – Междустрочный|Поставить курсор в любое место абзаца, выбрать Главная – Абзац – Вкладка «Отступы и интервалы» – Интервал – Перед или После",
-"146. В процессе редактирования текста изменяются|3|размер символов|параметры страницы|параметры абзаца|последовательность символов, слов, абзацев"
-);
-RAW.push(
+"146. В процессе редактирования текста изменяются|3|размер символов|параметры страницы|параметры абзаца|последовательность символов, слов, абзацев",
 "147. Какой элемент диалогового окна используется для задания абзацного отступа? (картинка)|2|Элемент 1|Элемент 2|Элемент 3 (первая строка)|Элемент 4",
 "148. Какая информация не может находиться в ячейке:|2|Формула|Текст|Лист|Число",
 "149. Рабочая книга - это:|1|табличный документ|файл для обработки и хранения данных электронной таблицы|страница для рисования|основное окно",
@@ -342,11 +308,11 @@ function el(id){ return document.getElementById(id); }
 var t0 = Date.now(), tp = 0, dk = localStorage.getItem("m_th") === "dark";
 function fmt(ms){ var s = Math.floor(ms/1000); return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0"); }
 setInterval(function(){ el("t-now").textContent = new Date().toLocaleTimeString("ru-RU"); if(!tp) el("t-run").textContent = fmt(Date.now()-t0); }, 1000);
-function apTh(){ document.body.classList.toggle("dark", dk); el("m-thm").textContent = dk ? "☀️ Светлая" : "🌙 Тёмная"; }
+function apTh(){ document.documentElement.setAttribute("data-theme", dk ? "dark" : "light"); el("m-thm").textContent = dk ? "☀️ Светлая" : "🌙 Тёмная"; }
 el("m-thm").onclick = function(){ dk = !dk; localStorage.setItem("m_th", dk ? "dark" : "light"); apTh(); }; apTh();
 
 function prs(arr){ return arr.map(function(l){ var p = l.split("|"); return { q: p.at(0), c: p.at(1).split(",").map(Number), o: p.slice(2) }; }); }
-var base = JSON.parse(localStorage.getItem("m_q10f") || "null") || prs(RAW);
+var base = JSON.parse(localStorage.getItem("m_q16") || "null") || prs(RAW);
 var qd = base.slice(), ix = 0, ans = qd.map(function(){ return new Array(); }), rnd = 0;
 function sh(s){ Array.of("s-q","s-e","s-r").forEach(function(i){ el(i).classList.add("hidden"); }); el(s).classList.remove("hidden"); }
 function okF(u,c){ return u.length === c.length && u.slice().sort().join(",") === c.slice().sort().join(","); }
@@ -355,9 +321,11 @@ function fSel(){
   var s = el("s-jmp"); s.innerHTML = "";
   qd.forEach(function(it,i){ var o = document.createElement("option"); o.value = i; o.textContent = (i+1) + ". " + it.q.slice(0,44) + (it.q.length > 44 ? "..." : ""); s.appendChild(o); });
 }
+
 function ren(an){
   var it = qd.at(ix), ml = it.c.length > 1, sv = ans.at(ix), okc = 0, anc = 0;
   qd.forEach(function(x,i){ if(ans.at(i).length){ anc++; if(okF(ans.at(i),x.c)) okc++; } });
+  if(an){ var b = el("qbox"); b.classList.remove("anim"); void b.offsetWidth; b.classList.add("anim"); }
   el("qt").textContent = it.q;
   el("l-mul").classList.toggle("hidden", !ml);
   el("l-mod").textContent = rnd ? "Вразброс" : "По порядку";
@@ -399,7 +367,7 @@ el("b-ed").onclick = function(){
   var it = qd.at(ix); el("eq").value = it.q; var w = el("eo"); w.innerHTML = "";
   for(var i = 0; i < 5; i++){
     var v = it.o.at(i) || "", ck = it.c.indexOf(i) !== -1 ? "checked" : "", d = document.createElement("div"); d.className = "erow";
-    d.innerHTML = '<input type="checkbox" class="chk" id="ec' + i + '" ' + ck + '><b>' + L.at(i) + '</b><input type="text" id="et' + i + '" value="' + v.replace(/"/g,"&quot;") + '">';
+    d.innerHTML = '<input type="checkbox" id="ec' + i + '" ' + ck + '><b>' + L.at(i) + '</b><input type="text" id="et' + i + '" value="' + v.replace(/"/g,"&quot;") + '">';
     w.appendChild(d);
   }
   sh("s-e");
@@ -409,11 +377,23 @@ function rForm(){
   for(var i = 0; i < 5; i++){ var t = el("et"+i).value.trim(); if(t){ if(el("ec"+i).checked) c.push(o.length); o.push(t); } }
   return { q: el("eq").value.trim(), o: o, c: c.length ? c : Array.of(0) };
 }
-el("esav").onclick = function(){ var u = rForm(); if(!u.q || u.o.length < 2) return alert("Минимум 2 варианта"); var oq = qd.at(ix).q; qd.splice(ix, 1, u); var bi = base.findIndex(function(x){ return x.q === oq; }); if(bi !== -1) base.splice(bi, 1, u); localStorage.setItem("m_q10f", JSON.stringify(base)); fSel(); sh("s-q"); ren(1); };
-el("eadd").onclick = function(){ var n = rForm(); if(!n.q || n.o.length < 2) return alert("Минимум 2 варианта"); base.push(n); qd.push(n); ans.push(new Array()); localStorage.setItem("m_q10f", JSON.stringify(base)); ix = qd.length - 1; fSel(); sh("s-q"); ren(1); };
+el("esav").onclick = function(){
+  var u = rForm(); if(!u.q || u.o.length < 2) return alert("Минимум 2 варианта");
+  var oq = qd.at(ix).q; qd.splice(ix, 1, u);
+  var bi = base.findIndex(function(x){ return x.q === oq; }); if(bi !== -1) base.splice(bi, 1, u);
+  localStorage.setItem("m_q16", JSON.stringify(base)); fSel(); sh("s-q"); ren(1);
+};
+el("eadd").onclick = function(){
+  var n = rForm(); if(!n.q || n.o.length < 2) return alert("Минимум 2 варианта");
+  base.push(n); qd.push(n); ans.push(new Array());
+  localStorage.setItem("m_q16", JSON.stringify(base)); ix = qd.length - 1; fSel(); sh("s-q"); ren(1);
+};
 el("ecan").onclick = function(){ sh("s-q"); ren(0); };
-el("eexp").onclick = function(){ var dump = base.map(function(i){ return i.q + "|" + i.c.join(",") + "|" + i.o.join("|"); }).join("\n"); navigator.clipboard.writeText(dump).then(function(){ alert("Скопировано!"); }); };
-el("erst").onclick = function(){ if(confirm("Сбросить правки?")){ localStorage.removeItem("m_q10f"); base = prs(RAW); ord(rnd); } };
+el("eexp").onclick = function(){
+  var dump = base.map(function(i){ return i.q + "|" + i.c.join(",") + "|" + i.o.join("|"); }).join("\n");
+  navigator.clipboard.writeText(dump).then(function(){ alert("Скопировано!"); });
+};
+el("erst").onclick = function(){ if(confirm("Сбросить правки?")){ localStorage.removeItem("m_q16"); base = prs(RAW); ord(rnd); } };
 
 function rRev(f){
   var l = el("rlst"); l.innerHTML = "";
@@ -427,100 +407,22 @@ function rRev(f){
     l.appendChild(d);
   });
 }
-el("b-end").onclick = function(){ tp = 1; var sc = 0; qd.forEach(function(it,i){ if(okF(ans.at(i),it.c)) sc++; }); el("rsc").textContent = sc + " / " + qd.length; el("rms").textContent = "Точность: " + Math.round(sc/qd.length*100) + "% • Время: " + el("t-run").textContent; document.querySelectorAll("#rtabs .pbtn").forEach(function(t){ t.classList.remove("active"); }); document.querySelector('#rtabs .pbtn[data-f="all"]').classList.add("active"); rRev("all"); sh("s-r"); };
-document.querySelectorAll("#rtabs .pbtn").forEach(function(t){ t.onclick = function(){ document.querySelectorAll("#rtabs .pbtn").forEach(function(x){ x.classList.remove("active"); }); t.classList.add("active"); rRev(t.dataset.f); }; });
-el("brst").onclick = function(){ ord(rnd); };
-var gm = "ark", gLoop = null, cv = el("cv"), cx = cv.getContext("2d"), gsc = 0, ghi = 0;
-if(!cx.roundRect) cx.roundRect = function(x,y,w,h){ this.rect(x,y,w,h); };
-el("m-quiz").onclick = function(){ el("v-quiz").classList.remove("hidden"); el("v-game").classList.add("hidden"); el("m-quiz").classList.add("active"); el("m-game").classList.remove("active"); clearInterval(gLoop); };
-el("m-game").onclick = function(){ el("v-game").classList.remove("hidden"); el("v-quiz").classList.add("hidden"); el("m-game").classList.add("active"); el("m-quiz").classList.remove("active"); startG(gm); };
-document.querySelectorAll("#gtabs .pbtn[data-g]").forEach(function(b){ b.onclick = function(){ startG(b.dataset.g); }; });
-el("gr").onclick = function(){ startG(gm); };
-
-var px = 178, bx = 220, by = 280, dx = 3, dy = -3, br = new Array();
-var snk = new Array(), fd = { x: 10, y: 10 }, dir = "R", ndir = "R";
-var py1 = 130, py2 = 130, pbx = 220, pby = 170, pdx = 3.5, pdy = 2.5;
-function updGst(){ if(gsc > ghi){ ghi = gsc; localStorage.setItem("hi_"+gm, ghi); } el("gst").textContent = "Счёт: " + gsc + " | Рекорд: " + ghi; }
-
-function startG(type){
-  gm = type; clearInterval(gLoop); gsc = 0;
-  document.querySelectorAll("#gtabs .pbtn[data-g]").forEach(function(b){ b.classList.toggle("active", b.dataset.g === type); });
-  cv.classList.toggle("hidden", type === "2048" || type === "mine");
-  el("b2048").classList.toggle("hidden", type !== "2048");
-  el("bmine").classList.toggle("hidden", type !== "mine");
-  el("pad").classList.toggle("hidden", type !== "snk" && type !== "tet" && type !== "2048");
-  ghi = Number(localStorage.getItem("hi_"+type) || 0);
-  if(type === "ark"){ cv.width = 440; cv.height = 340; px = 178; bx = 220; by = 280; dx = 3; dy = -3; br = new Array(); for(var r = 0; r < 4; r++) for(var c = 0; c < 7; c++) br.push({ x: 12+c*60, y: 24+r*25, s: 1 }); el("ghn").textContent = "Мышка, палец или стрелки ← →"; gLoop = setInterval(tickArk, 16); }
-  else if(type === "snk"){ cv.width = 440; cv.height = 340; snk = Array.of({ x: 8, y: 8 }, { x: 7, y: 8 }, { x: 6, y: 8 }); dir = "R"; ndir = "R"; fd = { x: 14, y: 8 }; el("ghn").textContent = "Стрелки на клавиатуре или кнопки ниже"; gLoop = setInterval(tickSnk, 115); }
-  else if(type === "pong"){ cv.width = 440; cv.height = 340; py1 = 130; py2 = 130; pbx = 220; pby = 170; pdx = 3.5; pdy = 2.5; el("ghn").textContent = "Двигай ракетку мышкой, пальцем или ↑ ↓"; gLoop = setInterval(tickPong, 16); }
-  else if(type === "tet"){ initTet(); } else if(type === "2048"){ init2048(); } else if(type === "mine"){ initMine(); }
-  updGst();
-}
-function tickArk(){
-  cx.clearRect(0, 0, 440, 340);
-  br.forEach(function(b){ if(b.s){ cx.fillStyle = "#6366f1"; cx.beginPath(); cx.roundRect(b.x, b.y, 52, 17, 6); cx.fill(); } });
-  cx.fillStyle = "#f8fafc"; cx.beginPath(); cx.roundRect(px, 316, 84, 12, 6); cx.fill();
-  cx.fillStyle = "#10b981"; cx.beginPath(); cx.arc(bx, by, 7, 0, Math.PI*2); cx.fill();
-  bx += dx; by += dy;
-  if(bx < 7 || bx > 433) dx = -dx; if(by < 7) dy = -dy;
-  if(by > 309 && by < 324 && bx > px && bx < px + 84){ dy = -Math.abs(dy); dx = (bx - (px+42)) * 0.12; }
-  br.forEach(function(b){ if(b.s && bx > b.x && bx < b.x + 52 && by > b.y && by < b.y + 17){ b.s = 0; dy = -dy; gsc += 10; updGst(); } });
-  if(br.every(function(b){ return !b.s; }) || by > 345) startG("ark");
-}
-function tickSnk(){
-  dir = ndir; var h = { x: snk.at(0).x, y: snk.at(0).y };
-  if(dir === "U") h.y--; if(dir === "D") h.y++; if(dir === "L") h.x--; if(dir === "R") h.x++;
-  if(h.x < 0 || h.x >= 22 || h.y < 0 || h.y >= 17 || snk.some(function(s){ return s.x === h.x && s.y === h.y; })) return startG("snk");
-  snk.unshift(h);
-  if(h.x === fd.x && h.y === fd.y){ gsc += 10; updGst(); fd = { x: Math.floor(Math.random()*22), y: Math.floor(Math.random()*17) }; } else snk.pop();
-  cx.clearRect(0, 0, 440, 340);
-  cx.fillStyle = "#ef4444"; cx.beginPath(); cx.arc(fd.x*20+10, fd.y*20+10, 8, 0, Math.PI*2); cx.fill();
-  snk.forEach(function(s,i){ cx.fillStyle = i ? "#34d399" : "#10b981"; cx.beginPath(); cx.roundRect(s.x*20+1, s.y*20+1, 18, 18, 5); cx.fill(); });
-}
-function tickPong(){
-  cx.clearRect(0, 0, 440, 340);
-  cx.fillStyle = "#f8fafc"; cx.beginPath(); cx.roundRect(14, py1, 10, 74, 5); cx.fill();
-  cx.fillStyle = "#6366f1"; cx.beginPath(); cx.roundRect(416, py2, 10, 74, 5); cx.fill();
-  cx.fillStyle = "#10b981"; cx.beginPath(); cx.arc(pbx, pby, 7, 0, Math.PI*2); cx.fill();
-  pbx += pdx; pby += pdy;
-  if(pby < 7 || pby > 333) pdy = -pdy;
-  if(py2 + 37 < pby) py2 += 2.7; else py2 -= 2.7;
-  if(pbx < 30 && pbx > 14 && pby > py1 && pby < py1 + 74){ pdx = Math.abs(pdx) * 1.03; gsc += 10; updGst(); }
-  if(pbx > 410 && pbx < 426 && pby > py2 && pby < py2 + 74){ pdx = -Math.abs(pdx); }
-  if(pbx < 0 || pbx > 440) startG("pong");
-}
-var tGrid = new Array(), tCur = null, tSh = Array.of(Array.of(Array.of(1,1,1,1)),Array.of(Array.of(1,1),Array.of(1,1)),Array.of(Array.of(0,1,0),Array.of(1,1,1)),Array.of(Array.of(1,0,0),Array.of(1,1,1)),Array.of(Array.of(0,0,1),Array.of(1,1,1)));
-function newTet(){ var s = tSh.at(Math.floor(Math.random()*tSh.length)); tCur = { m: s, x: 3, y: 0 }; if(hitTet(0,0,s)) startG("tet"); }
-function hitTet(ox,oy,m){ for(var r = 0; r < m.length; r++) for(var c = 0; c < m.at(r).length; c++){ if(m.at(r).at(c)){ var nx = tCur.x+c+ox, ny = tCur.y+r+oy; if(nx < 0 || nx >= 10 || ny >= 17 || (ny >= 0 && tGrid.at(ny).at(nx))) return 1; } } return 0; }
-function initTet(){ cv.width = 220; cv.height = 340; tGrid = new Array(); for(var r = 0; r < 17; r++){ var row = new Array(); for(var c = 0; c < 10; c++) row.push(0); tGrid.push(row); } el("ghn").textContent = "← → движение, ▲ поворот, ▼ ускорить"; newTet(); gLoop = setInterval(tickTet, 360); }
-function rotTet(){ var m = tCur.m, nm = m.at(0).map(function(_,i){ return m.map(function(r){ return r.at(i); }).reverse(); }); if(!hitTet(0,0,nm)) tCur.m = nm; drawTet(); }
-function tickTet(){ if(!hitTet(0,1,tCur.m)){ tCur.y++; } else { tCur.m.forEach(function(row,r){ row.forEach(function(v,c){ if(v && tCur.y+r >= 0) tGrid.at(tCur.y+r).splice(tCur.x+c, 1, 1); }); }); for(var r = 16; r >= 0; r--){ if(tGrid.at(r).every(Boolean)){ tGrid.splice(r,1); var nr = new Array(); for(var c=0;c<10;c++) nr.push(0); tGrid.unshift(nr); gsc += 50; updGst(); r++; } } newTet(); } drawTet(); }
-function drawTet(){ cx.clearRect(0,0,220,340); tGrid.forEach(function(row,r){ row.forEach(function(v,c){ if(v){ cx.fillStyle = "#6366f1"; cx.fillRect(c*22+1, r*20+1, 20, 18); } }); }); tCur.m.forEach(function(row,r){ row.forEach(function(v,c){ if(v){ cx.fillStyle = "#10b981"; cx.fillRect((tCur.x+c)*22+1, (tCur.y+r)*20+1, 20, 18); } }); }); }
-
-var g2 = new Array();
-function add2(){ var emp = new Array(); g2.forEach(function(v,i){ if(!v) emp.push(i); }); if(emp.length) g2.splice(emp.at(Math.floor(Math.random()*emp.length)), 1, Math.random() < 0.9 ? 2 : 4); }
-function init2048(){ g2 = new Array(); for(var i = 0; i < 16; i++) g2.push(0); el("ghn").textContent = "Стрелки на клавиатуре или кнопки ниже"; add2(); add2(); draw2048(); }
-function slide(row){ var a = row.filter(Boolean); for(var i = 0; i < a.length - 1; i++){ if(a.at(i) === a.at(i+1)){ a.splice(i, 1, a.at(i)*2); gsc += a.at(i); a.splice(i+1, 1); } } while(a.length < 4) a.push(0); return a; }
-function move2048(d){ var old = g2.join(","); for(var i = 0; i < 4; i++){ var line = new Array(); for(var j = 0; j < 4; j++){ var idx = (d==="L"||d==="R") ? i*4+j : j*4+i; line.push(g2.at(idx)); } if(d==="R"||d==="D") line.reverse(); line = slide(line); if(d==="R"||d==="D") line.reverse(); for(var j = 0; j < 4; j++){ var idx = (d==="L"||d==="R") ? i*4+j : j*4+i; g2.splice(idx, 1, line.at(j)); } } if(g2.join(",") !== old){ add2(); updGst(); draw2048(); } }
-function draw2048(){ var b = el("b2048"); b.innerHTML = ""; g2.forEach(function(v){ var c = document.createElement("div"); c.className = "c2048"; c.textContent = v || ""; if(v >= 8){ c.style.background = "var(--ac)"; c.style.color = "#fff"; } b.appendChild(c); }); }
-var mCells = new Array(), mOver = 0;
-function initMine(){ mOver = 0; mCells = new Array(); for(var i = 0; i < 81; i++) mCells.push({ m: 0, o: 0, n: 0 }); var placed = 0; while(placed < 10){ var k = Math.floor(Math.random()*81); if(!mCells.at(k).m){ mCells.at(k).m = 1; placed++; } } for(var i = 0; i < 81; i++){ var r = Math.floor(i/9), c = i%9, cnt = 0; for(var dr = -1; dr <= 1; dr++) for(var dc = -1; dc <= 1; dc++){ var nr = r+dr, nc = c+dc; if(nr>=0&&nr<9&&nc>=0&&nc<9&&mCells.at(nr*9+nc).m) cnt++; } mCells.at(i).n = cnt; } el("ghn").textContent = "Нажимай на клетки, избегай 10 мин"; drawMine(); }
-function openMine(i){ if(mOver || mCells.at(i).o) return; mCells.at(i).o = 1; if(mCells.at(i).m){ mOver = 1; mCells.forEach(function(x){ if(x.m) x.o = 1; }); drawMine(); return; } gsc += 10; updGst(); if(mCells.at(i).n === 0){ var r = Math.floor(i/9), c = i%9; for(var dr = -1; dr <= 1; dr++) for(var dc = -1; dc <= 1; dc++){ var nr = r+dr, nc = c+dc; if(nr>=0&&nr<9&&nc>=0&&nc<9) openMine(nr*9+nc); } } drawMine(); }
-function drawMine(){ var b = el("bmine"); b.innerHTML = ""; mCells.forEach(function(cell,i){ var d = document.createElement("button"); d.className = "cmine" + (cell.o ? " open" : "") + (cell.o && cell.m ? " boom" : ""); d.textContent = cell.o ? (cell.m ? "💣" : (cell.n || "")) : ""; d.onclick = function(){ openMine(i); }; b.appendChild(d); }); }
-
-cv.addEventListener("mousemove", function(e){ var r = cv.getBoundingClientRect(); if(gm === "ark") px = Math.max(0, Math.min(356, (e.clientX - r.left)*(440/r.width) - 42)); if(gm === "pong") py1 = Math.max(0, Math.min(266, (e.clientY - r.top)*(340/r.height) - 37)); });
-cv.addEventListener("touchmove", function(e){ var r = cv.getBoundingClientRect(), t = e.touches.item(0); if(gm === "ark") px = Math.max(0, Math.min(356, (t.clientX - r.left)*(440/r.width) - 42)); if(gm === "pong") py1 = Math.max(0, Math.min(266, (t.clientY - r.top)*(340/r.height) - 37)); }, { passive: true });
-function ctrl(d){
-  if(gm === "snk"){ if(d === "U" && dir !== "D") ndir = "U"; if(d === "D" && dir !== "U") ndir = "D"; if(d === "L" && dir !== "R") ndir = "L"; if(d === "R" && dir !== "L") ndir = "R"; }
-  else if(gm === "tet"){ if(d === "L" && !hitTet(-1,0,tCur.m)){ tCur.x--; drawTet(); } if(d === "R" && !hitTet(1,0,tCur.m)){ tCur.x++; drawTet(); } if(d === "D") tickTet(); if(d === "U") rotTet(); }
-  else if(gm === "2048"){ move2048(d); }
-}
-document.addEventListener("keydown", function(e){
-  if(gm === "ark"){ if(e.key === "ArrowLeft") px = Math.max(0, px-28); if(e.key === "ArrowRight") px = Math.min(356, px+28); }
-  else if(gm === "pong"){ if(e.key === "ArrowUp") py1 = Math.max(0, py1-26); if(e.key === "ArrowDown") py1 = Math.min(266, py1+26); }
-  else{ if(e.key === "ArrowUp") ctrl("U"); if(e.key === "ArrowDown") ctrl("D"); if(e.key === "ArrowLeft") ctrl("L"); if(e.key === "ArrowRight") ctrl("R"); }
+el("b-end").onclick = function(){
+  tp = 1; var sc = 0; qd.forEach(function(it,i){ if(okF(ans.at(i),it.c)) sc++; });
+  el("rsc").textContent = sc + " / " + qd.length;
+  el("rms").textContent = "Точность: " + Math.round(sc/qd.length*100) + "% • Время: " + el("t-run").textContent;
+  document.querySelectorAll("#rtabs .pbtn").forEach(function(t){ t.classList.remove("active"); });
+  document.querySelector('#rtabs .pbtn[data-f="all"]').classList.add("active");
+  rRev("all"); sh("s-r");
+};
+document.querySelectorAll("#rtabs .pbtn").forEach(function(t){
+  t.onclick = function(){
+    document.querySelectorAll("#rtabs .pbtn").forEach(function(x){ x.classList.remove("active"); });
+    t.classList.add("active"); rRev(t.dataset.f);
+  };
 });
-document.querySelectorAll("#pad button").forEach(function(b){ b.onclick = function(){ ctrl(b.dataset.d); }; });
+el("brst").onclick = function(){ ord(rnd); };
+
 fSel(); ren(1);
 </script>
 </body>
